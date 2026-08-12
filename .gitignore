@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+var/
+*.joblib
+*.mat
+*.jsonl
+shards/
+*.zip
+.env
+.DS_Store
+Thumbs.db

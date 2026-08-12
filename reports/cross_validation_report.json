@@ -1,0 +1,2530 @@
+{
+  "schema_version": "bearing-rf-cross-validation/1.0",
+  "random_seed": 20260811,
+  "experiments": [
+    {
+      "experiment": "A1",
+      "include_artificial": false,
+      "feature_set": "vibration_6",
+      "feature_columns": [
+        "vibration.rms",
+        "vibration.absolute_peak",
+        "vibration.kurtosis",
+        "vibration.dominant_frequency_hz",
+        "vibration.band_power_ratio_500_2000",
+        "vibration.spectral_entropy"
+      ],
+      "feature_count": 6,
+      "model_bytes": 250652638,
+      "folds": [
+        {
+          "fold": 1,
+          "train_bearing_ids": [
+            "K002",
+            "K003",
+            "K004",
+            "KA15",
+            "KA16",
+            "KA22",
+            "KI14",
+            "KI16",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K001",
+            "K005",
+            "KA04",
+            "KI04"
+          ],
+          "training_rows": 63950,
+          "validation_rows": 25599,
+          "fit_seconds": 10.356983199948445,
+          "inference_milliseconds_per_window": 0.01638379234329749,
+          "model_bytes": 169018202,
+          "window_macro_f1": 0.7086683834587805,
+          "class_recall": {
+            "healthy": 0.507109375,
+            "outer_ring_damage": 0.8938896702609783,
+            "inner_ring_damage": 0.9046875
+          },
+          "class_precision": {
+            "healthy": 0.915385700183331,
+            "outer_ring_damage": 0.5786545270612038,
+            "inner_ring_damage": 0.6714600487069465
+          },
+          "confusion_matrix": [
+            [
+              6491,
+              4141,
+              2168
+            ],
+            [
+              14,
+              5720,
+              665
+            ],
+            [
+              586,
+              24,
+              5790
+            ]
+          ],
+          "bearing_majority_accuracy": 0.75,
+          "bearing_predictions": {
+            "K001": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "K005": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA04": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI04": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K001": 0.94265625,
+            "K005": 0.0715625,
+            "KA04": 0.8938896702609783,
+            "KI04": 0.9046875
+          },
+          "worst_bearing_accuracy": 0.0715625,
+          "multiclass_log_loss": 1.5643302946929698,
+          "multiclass_brier_score": 0.46929138145649646,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 2,
+          "train_bearing_ids": [
+            "K001",
+            "K003",
+            "K004",
+            "K005",
+            "KA04",
+            "KA16",
+            "KA22",
+            "KI04",
+            "KI16",
+            "KI18"
+          ],
+          "validation_bearing_ids": [
+            "K002",
+            "KA15",
+            "KI14",
+            "KI21"
+          ],
+          "training_rows": 63950,
+          "validation_rows": 25593,
+          "fit_seconds": 9.030628099804744,
+          "inference_milliseconds_per_window": 0.015831664908375013,
+          "model_bytes": 97086298,
+          "window_macro_f1": 0.11524511730739893,
+          "class_recall": {
+            "healthy": 0.20271959987496094,
+            "outer_ring_damage": 0.03204627168985462,
+            "inner_ring_damage": 0.11829973433348961
+          },
+          "class_precision": {
+            "healthy": 0.07430961384209923,
+            "outer_ring_damage": 0.03356254092992796,
+            "inner_ring_damage": 0.7454455933037912
+          },
+          "confusion_matrix": [
+            [
+              1297,
+              4587,
+              514
+            ],
+            [
+              6189,
+              205,
+              3
+            ],
+            [
+              9968,
+              1316,
+              1514
+            ]
+          ],
+          "bearing_majority_accuracy": 0.0,
+          "bearing_predictions": {
+            "K002": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA15": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI14": {
+              "true": "inner_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI21": {
+              "true": "inner_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            }
+          },
+          "bearing_window_accuracy": {
+            "K002": 0.20271959987496094,
+            "KA15": 0.03204627168985462,
+            "KI14": 0.0028125,
+            "KI21": 0.23382306970928415
+          },
+          "worst_bearing_accuracy": 0.0028125,
+          "multiclass_log_loss": 4.399438846303181,
+          "multiclass_brier_score": 1.4127813404470428,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 3,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K004",
+            "K005",
+            "KA04",
+            "KA15",
+            "KA22",
+            "KI04",
+            "KI14",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K003",
+            "KA16",
+            "KI16"
+          ],
+          "training_rows": 70345,
+          "validation_rows": 19198,
+          "fit_seconds": 11.66999139986001,
+          "inference_milliseconds_per_window": 0.011385753725090025,
+          "model_bytes": 250652638,
+          "window_macro_f1": 0.9365277542793669,
+          "class_recall": {
+            "healthy": 0.98,
+            "outer_ring_damage": 0.9381153305203939,
+            "inner_ring_damage": 0.8923269260822003
+          },
+          "class_precision": {
+            "healthy": 0.948434900952669,
+            "outer_ring_damage": 0.9449079175192823,
+            "inner_ring_damage": 0.9162387676508345
+          },
+          "confusion_matrix": [
+            [
+              6272,
+              1,
+              127
+            ],
+            [
+              1,
+              6003,
+              395
+            ],
+            [
+              340,
+              349,
+              5710
+            ]
+          ],
+          "bearing_majority_accuracy": 1.0,
+          "bearing_predictions": {
+            "K003": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "KA16": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI16": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K003": 0.98,
+            "KA16": 0.9381153305203939,
+            "KI16": 0.8923269260822003
+          },
+          "worst_bearing_accuracy": 0.8923269260822003,
+          "multiclass_log_loss": 0.18296156490840235,
+          "multiclass_brier_score": 0.09175477276969417,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 4,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K003",
+            "K005",
+            "KA04",
+            "KA15",
+            "KA16",
+            "KI04",
+            "KI14",
+            "KI16",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K004",
+            "KA22",
+            "KI18"
+          ],
+          "training_rows": 70367,
+          "validation_rows": 19192,
+          "fit_seconds": 10.873423699988052,
+          "inference_milliseconds_per_window": 0.018889349729029236,
+          "model_bytes": 172015134,
+          "window_macro_f1": 0.4739390142899989,
+          "class_recall": {
+            "healthy": 0.34515625,
+            "outer_ring_damage": 0.23831118060985146,
+            "inner_ring_damage": 0.9309051117711428
+          },
+          "class_precision": {
+            "healthy": 0.32557111274871037,
+            "outer_ring_damage": 0.43246311010215666,
+            "inner_ring_damage": 0.6703816278284364
+          },
+          "confusion_matrix": [
+            [
+              2209,
+              1750,
+              2441
+            ],
+            [
+              4384,
+              1524,
+              487
+            ],
+            [
+              192,
+              250,
+              5955
+            ]
+          ],
+          "bearing_majority_accuracy": 0.3333333333333333,
+          "bearing_predictions": {
+            "K004": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA22": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI18": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K004": 0.34515625,
+            "KA22": 0.23831118060985146,
+            "KI18": 0.9309051117711428
+          },
+          "worst_bearing_accuracy": 0.23831118060985146,
+          "multiclass_log_loss": 3.1236640348084146,
+          "multiclass_brier_score": 0.7503804989781951,
+          "probability_note": "随机森林原始概率，未进行校准"
+        }
+      ],
+      "window_macro_f1": 0.548273912908776,
+      "class_recall": {
+        "healthy": 0.5084380273767111,
+        "outer_ring_damage": 0.5256740914419695,
+        "inner_ring_damage": 0.592892417328249
+      },
+      "class_precision": {
+        "healthy": 0.42877474105895685,
+        "outer_ring_damage": 0.5199845380749903,
+        "inner_ring_damage": 0.7361170398540883
+      },
+      "confusion_matrix": [
+        [
+          16269,
+          10479,
+          5250
+        ],
+        [
+          10588,
+          13452,
+          1550
+        ],
+        [
+          11086,
+          1939,
+          18969
+        ]
+      ],
+      "bearing_majority_accuracy": 0.5,
+      "bearing_predictions": {
+        "K001": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "K005": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA04": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI04": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K002": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA15": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI14": {
+          "true": "inner_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI21": {
+          "true": "inner_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "K003": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "KA16": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI16": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K004": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA22": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI18": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        }
+      },
+      "bearing_window_accuracy": {
+        "K001": 0.94265625,
+        "K005": 0.0715625,
+        "KA04": 0.8938896702609783,
+        "KI04": 0.9046875,
+        "K002": 0.20271959987496094,
+        "KA15": 0.03204627168985462,
+        "KI14": 0.0028125,
+        "KI21": 0.23382306970928415,
+        "K003": 0.98,
+        "KA16": 0.9381153305203939,
+        "KI16": 0.8923269260822003,
+        "K004": 0.34515625,
+        "KA22": 0.23831118060985146,
+        "KI18": 0.9309051117711428
+      },
+      "worst_bearing_accuracy": 0.0028125
+    },
+    {
+      "experiment": "A2",
+      "include_artificial": false,
+      "feature_set": "full_27",
+      "feature_columns": [
+        "vibration.rms",
+        "vibration.absolute_peak",
+        "vibration.kurtosis",
+        "vibration.dominant_frequency_hz",
+        "vibration.band_power_ratio_500_2000",
+        "vibration.spectral_entropy",
+        "phase_current_1.rms_a",
+        "phase_current_1.absolute_peak_a",
+        "phase_current_2.rms_a",
+        "phase_current_2.absolute_peak_a",
+        "current_relationship.current_imbalance_ratio",
+        "operating_context.shaft_speed_rpm.mean",
+        "operating_context.shaft_speed_rpm.last",
+        "operating_context.shaft_speed_rpm.minimum",
+        "operating_context.shaft_speed_rpm.maximum",
+        "operating_context.shaft_speed_rpm.standard_deviation",
+        "operating_context.load_torque_nm.mean",
+        "operating_context.load_torque_nm.last",
+        "operating_context.load_torque_nm.minimum",
+        "operating_context.load_torque_nm.maximum",
+        "operating_context.load_torque_nm.standard_deviation",
+        "operating_context.bearing_radial_load_n.mean",
+        "operating_context.bearing_radial_load_n.last",
+        "operating_context.bearing_radial_load_n.minimum",
+        "operating_context.bearing_radial_load_n.maximum",
+        "operating_context.bearing_radial_load_n.standard_deviation",
+        "operating_context.bearing_module_temperature_c"
+      ],
+      "feature_count": 27,
+      "model_bytes": 20486039,
+      "folds": [
+        {
+          "fold": 1,
+          "train_bearing_ids": [
+            "K002",
+            "K003",
+            "K004",
+            "KA15",
+            "KA16",
+            "KA22",
+            "KI14",
+            "KI16",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K001",
+            "K005",
+            "KA04",
+            "KI04"
+          ],
+          "training_rows": 63950,
+          "validation_rows": 25599,
+          "fit_seconds": 17.639007800025865,
+          "inference_milliseconds_per_window": 0.010930563698035347,
+          "model_bytes": 14924184,
+          "window_macro_f1": 0.6819051024471702,
+          "class_recall": {
+            "healthy": 0.62359375,
+            "outer_ring_damage": 0.853258321612752,
+            "inner_ring_damage": 0.60265625
+          },
+          "class_precision": {
+            "healthy": 0.8387096774193549,
+            "outer_ring_damage": 0.8441558441558441,
+            "inner_ring_damage": 0.40118577075098816
+          },
+          "confusion_matrix": [
+            [
+              7982,
+              0,
+              4818
+            ],
+            [
+              0,
+              5460,
+              939
+            ],
+            [
+              1535,
+              1008,
+              3857
+            ]
+          ],
+          "bearing_majority_accuracy": 0.75,
+          "bearing_predictions": {
+            "K001": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "K005": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA04": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI04": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K001": 0.99953125,
+            "K005": 0.24765625,
+            "KA04": 0.853258321612752,
+            "KI04": 0.60265625
+          },
+          "worst_bearing_accuracy": 0.24765625,
+          "multiclass_log_loss": 0.6980946327710879,
+          "multiclass_brier_score": 0.4291386091969795,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 2,
+          "train_bearing_ids": [
+            "K001",
+            "K003",
+            "K004",
+            "K005",
+            "KA04",
+            "KA16",
+            "KA22",
+            "KI04",
+            "KI16",
+            "KI18"
+          ],
+          "validation_bearing_ids": [
+            "K002",
+            "KA15",
+            "KI14",
+            "KI21"
+          ],
+          "training_rows": 63950,
+          "validation_rows": 25593,
+          "fit_seconds": 17.45332430000417,
+          "inference_milliseconds_per_window": 0.011151092094505877,
+          "model_bytes": 13156433,
+          "window_macro_f1": 0.26674982344876413,
+          "class_recall": {
+            "healthy": 0.8104095029696781,
+            "outer_ring_damage": 0.29263717367516023,
+            "inner_ring_damage": 0.0071104860134396
+          },
+          "class_precision": {
+            "healthy": 0.23395902896850465,
+            "outer_ring_damage": 0.7691043549712407,
+            "inner_ring_damage": 0.09127382146439318
+          },
+          "confusion_matrix": [
+            [
+              5185,
+              328,
+              885
+            ],
+            [
+              4504,
+              1872,
+              21
+            ],
+            [
+              12473,
+              234,
+              91
+            ]
+          ],
+          "bearing_majority_accuracy": 0.25,
+          "bearing_predictions": {
+            "K002": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "KA15": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI14": {
+              "true": "inner_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI21": {
+              "true": "inner_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            }
+          },
+          "bearing_window_accuracy": {
+            "K002": 0.8104095029696781,
+            "KA15": 0.29263717367516023,
+            "KI14": 0.00015625,
+            "KI21": 0.014066895904970303
+          },
+          "worst_bearing_accuracy": 0.00015625,
+          "multiclass_log_loss": 1.4191638776851938,
+          "multiclass_brier_score": 0.8663789001556681,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 3,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K004",
+            "K005",
+            "KA04",
+            "KA15",
+            "KA22",
+            "KI04",
+            "KI14",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K003",
+            "KA16",
+            "KI16"
+          ],
+          "training_rows": 70345,
+          "validation_rows": 19198,
+          "fit_seconds": 21.022619999945164,
+          "inference_milliseconds_per_window": 0.011314845296886766,
+          "model_bytes": 18363755,
+          "window_macro_f1": 0.8222334863651074,
+          "class_recall": {
+            "healthy": 0.724375,
+            "outer_ring_damage": 0.7499609313955306,
+            "inner_ring_damage": 0.9767151117362087
+          },
+          "class_precision": {
+            "healthy": 0.9688610240334379,
+            "outer_ring_damage": 1.0,
+            "inner_ring_damage": 0.6500936134803411
+          },
+          "confusion_matrix": [
+            [
+              4636,
+              0,
+              1764
+            ],
+            [
+              0,
+              4799,
+              1600
+            ],
+            [
+              149,
+              0,
+              6250
+            ]
+          ],
+          "bearing_majority_accuracy": 1.0,
+          "bearing_predictions": {
+            "K003": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "KA16": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI16": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K003": 0.724375,
+            "KA16": 0.7499609313955306,
+            "KI16": 0.9767151117362087
+          },
+          "worst_bearing_accuracy": 0.724375,
+          "multiclass_log_loss": 0.5691045650719999,
+          "multiclass_brier_score": 0.3216428653811941,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 4,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K003",
+            "K005",
+            "KA04",
+            "KA15",
+            "KA16",
+            "KI04",
+            "KI14",
+            "KI16",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K004",
+            "KA22",
+            "KI18"
+          ],
+          "training_rows": 70367,
+          "validation_rows": 19192,
+          "fit_seconds": 21.65164509997703,
+          "inference_milliseconds_per_window": 0.011314057932643312,
+          "model_bytes": 20486039,
+          "window_macro_f1": 0.4561939633484515,
+          "class_recall": {
+            "healthy": 0.255,
+            "outer_ring_damage": 0.26442533229085224,
+            "inner_ring_damage": 1.0
+          },
+          "class_precision": {
+            "healthy": 0.35172413793103446,
+            "outer_ring_damage": 0.6260644205849686,
+            "inner_ring_damage": 0.5397856720951818
+          },
+          "confusion_matrix": [
+            [
+              1632,
+              1010,
+              3758
+            ],
+            [
+              3008,
+              1691,
+              1696
+            ],
+            [
+              0,
+              0,
+              6397
+            ]
+          ],
+          "bearing_majority_accuracy": 0.3333333333333333,
+          "bearing_predictions": {
+            "K004": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA22": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI18": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K004": 0.255,
+            "KA22": 0.26442533229085224,
+            "KI18": 1.0
+          },
+          "worst_bearing_accuracy": 0.255,
+          "multiclass_log_loss": 1.0084754596662662,
+          "multiclass_brier_score": 0.566135567023039,
+          "probability_note": "随机森林原始概率，未进行校准"
+        }
+      ],
+      "window_macro_f1": 0.569355275255826,
+      "class_recall": {
+        "healthy": 0.6073817113569598,
+        "outer_ring_damage": 0.5401328644001563,
+        "inner_ring_damage": 0.5186910045633556
+      },
+      "class_precision": {
+        "healthy": 0.472825029194239,
+        "outer_ring_damage": 0.8427021094988416,
+        "inner_ring_damage": 0.5173650081057488
+      },
+      "confusion_matrix": [
+        [
+          19435,
+          1338,
+          11225
+        ],
+        [
+          7512,
+          13822,
+          4256
+        ],
+        [
+          14157,
+          1242,
+          16595
+        ]
+      ],
+      "bearing_majority_accuracy": 0.5714285714285714,
+      "bearing_predictions": {
+        "K001": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "K005": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA04": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI04": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K002": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "KA15": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI14": {
+          "true": "inner_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI21": {
+          "true": "inner_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "K003": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "KA16": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI16": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K004": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA22": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI18": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        }
+      },
+      "bearing_window_accuracy": {
+        "K001": 0.99953125,
+        "K005": 0.24765625,
+        "KA04": 0.853258321612752,
+        "KI04": 0.60265625,
+        "K002": 0.8104095029696781,
+        "KA15": 0.29263717367516023,
+        "KI14": 0.00015625,
+        "KI21": 0.014066895904970303,
+        "K003": 0.724375,
+        "KA16": 0.7499609313955306,
+        "KI16": 0.9767151117362087,
+        "K004": 0.255,
+        "KA22": 0.26442533229085224,
+        "KI18": 1.0
+      },
+      "worst_bearing_accuracy": 0.00015625
+    },
+    {
+      "experiment": "B1",
+      "include_artificial": true,
+      "feature_set": "vibration_6",
+      "feature_columns": [
+        "vibration.rms",
+        "vibration.absolute_peak",
+        "vibration.kurtosis",
+        "vibration.dominant_frequency_hz",
+        "vibration.band_power_ratio_500_2000",
+        "vibration.spectral_entropy"
+      ],
+      "feature_count": 6,
+      "model_bytes": 652551806,
+      "folds": [
+        {
+          "fold": 1,
+          "train_bearing_ids": [
+            "K002",
+            "K003",
+            "K004",
+            "KA01",
+            "KA03",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA16",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI16",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K001",
+            "K005",
+            "KA04",
+            "KI04"
+          ],
+          "training_rows": 138996,
+          "validation_rows": 25599,
+          "fit_seconds": 27.66637869994156,
+          "inference_milliseconds_per_window": 0.021236544391864693,
+          "model_bytes": 570895726,
+          "window_macro_f1": 0.6510502534532597,
+          "class_recall": {
+            "healthy": 0.405,
+            "outer_ring_damage": 0.8687294889826536,
+            "inner_ring_damage": 0.91609375
+          },
+          "class_precision": {
+            "healthy": 0.9746192893401016,
+            "outer_ring_damage": 0.5603830645161291,
+            "inner_ring_damage": 0.5659266409266409
+          },
+          "confusion_matrix": [
+            [
+              5184,
+              3953,
+              3663
+            ],
+            [
+              6,
+              5559,
+              834
+            ],
+            [
+              129,
+              408,
+              5863
+            ]
+          ],
+          "bearing_majority_accuracy": 0.75,
+          "bearing_predictions": {
+            "K001": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "K005": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA04": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI04": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K001": 0.76671875,
+            "K005": 0.04328125,
+            "KA04": 0.8687294889826536,
+            "KI04": 0.91609375
+          },
+          "worst_bearing_accuracy": 0.04328125,
+          "multiclass_log_loss": 2.2034328301990382,
+          "multiclass_brier_score": 0.5366024502573049,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 2,
+          "train_bearing_ids": [
+            "K001",
+            "K003",
+            "K004",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA16",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI16",
+            "KI18"
+          ],
+          "validation_bearing_ids": [
+            "K002",
+            "KA15",
+            "KI14",
+            "KI21"
+          ],
+          "training_rows": 138996,
+          "validation_rows": 25593,
+          "fit_seconds": 39.305668000131845,
+          "inference_milliseconds_per_window": 0.023352819127112002,
+          "model_bytes": 415530670,
+          "window_macro_f1": 0.176307251807602,
+          "class_recall": {
+            "healthy": 0.0017192872772741482,
+            "outer_ring_damage": 0.13099890573706424,
+            "inner_ring_damage": 0.4021722144085013
+          },
+          "class_precision": {
+            "healthy": 0.0019576437088449903,
+            "outer_ring_damage": 0.11347325660121868,
+            "inner_ring_damage": 0.40884899515449996
+          },
+          "confusion_matrix": [
+            [
+              11,
+              1363,
+              5024
+            ],
+            [
+              3141,
+              838,
+              2418
+            ],
+            [
+              2467,
+              5184,
+              5147
+            ]
+          ],
+          "bearing_majority_accuracy": 0.25,
+          "bearing_predictions": {
+            "K002": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA15": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI14": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            },
+            "KI21": {
+              "true": "inner_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            }
+          },
+          "bearing_window_accuracy": {
+            "K002": 0.0017192872772741482,
+            "KA15": 0.13099890573706424,
+            "KI14": 0.47828125,
+            "KI21": 0.32603938730853393
+          },
+          "worst_bearing_accuracy": 0.0017192872772741482,
+          "multiclass_log_loss": 5.735232438747586,
+          "multiclass_brier_score": 1.1812768637691338,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 3,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K004",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K003",
+            "KA16",
+            "KI16"
+          ],
+          "training_rows": 145314,
+          "validation_rows": 19198,
+          "fit_seconds": 37.27444169996306,
+          "inference_milliseconds_per_window": 0.017818507146765937,
+          "model_bytes": 652551806,
+          "window_macro_f1": 0.8256856768905584,
+          "class_recall": {
+            "healthy": 0.6846875,
+            "outer_ring_damage": 0.9332708235661822,
+            "inner_ring_damage": 0.8660728238787311
+          },
+          "class_precision": {
+            "healthy": 0.9466407431410672,
+            "outer_ring_damage": 0.8037685060565276,
+            "inner_ring_damage": 0.7762992015688471
+          },
+          "confusion_matrix": [
+            [
+              4382,
+              848,
+              1170
+            ],
+            [
+              0,
+              5972,
+              427
+            ],
+            [
+              247,
+              610,
+              5542
+            ]
+          ],
+          "bearing_majority_accuracy": 1.0,
+          "bearing_predictions": {
+            "K003": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "KA16": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI16": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K003": 0.6846875,
+            "KA16": 0.9332708235661822,
+            "KI16": 0.8660728238787311
+          },
+          "worst_bearing_accuracy": 0.6846875,
+          "multiclass_log_loss": 0.46769737270813655,
+          "multiclass_brier_score": 0.24874918968493792,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 4,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K003",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA16",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI16",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K004",
+            "KA22",
+            "KI18"
+          ],
+          "training_rows": 145314,
+          "validation_rows": 19192,
+          "fit_seconds": 36.06778229982592,
+          "inference_milliseconds_per_window": 0.022933560857089665,
+          "model_bytes": 595407246,
+          "window_macro_f1": 0.47993586903217006,
+          "class_recall": {
+            "healthy": 0.23234375,
+            "outer_ring_damage": 0.364659890539484,
+            "inner_ring_damage": 0.9407534781929029
+          },
+          "class_precision": {
+            "healthy": 0.31464240372407953,
+            "outer_ring_damage": 0.438263484307461,
+            "inner_ring_damage": 0.6580645161290323
+          },
+          "confusion_matrix": [
+            [
+              1487,
+              2637,
+              2276
+            ],
+            [
+              3212,
+              2332,
+              851
+            ],
+            [
+              27,
+              352,
+              6018
+            ]
+          ],
+          "bearing_majority_accuracy": 0.3333333333333333,
+          "bearing_predictions": {
+            "K004": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA22": {
+              "true": "outer_ring_damage",
+              "predicted": "healthy",
+              "correct": false
+            },
+            "KI18": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K004": 0.23234375,
+            "KA22": 0.364659890539484,
+            "KI18": 0.9407534781929029
+          },
+          "worst_bearing_accuracy": 0.23234375,
+          "multiclass_log_loss": 2.545227552483955,
+          "multiclass_brier_score": 0.6800834321205755,
+          "probability_note": "随机森林原始概率，未进行校准"
+        }
+      ],
+      "window_macro_f1": 0.5284315258408026,
+      "class_recall": {
+        "healthy": 0.34577161072567036,
+        "outer_ring_damage": 0.5744822196170379,
+        "inner_ring_damage": 0.7054447708945427
+      },
+      "class_precision": {
+        "healthy": 0.5452126348987335,
+        "outer_ring_damage": 0.489120308756987,
+        "inner_ring_damage": 0.5752810134325695
+      },
+      "confusion_matrix": [
+        [
+          11064,
+          8801,
+          12133
+        ],
+        [
+          6359,
+          14701,
+          4530
+        ],
+        [
+          2870,
+          6554,
+          22570
+        ]
+      ],
+      "bearing_majority_accuracy": 0.5714285714285714,
+      "bearing_predictions": {
+        "K001": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "K005": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA04": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI04": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K002": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA15": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI14": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "KI21": {
+          "true": "inner_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "K003": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "KA16": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI16": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K004": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA22": {
+          "true": "outer_ring_damage",
+          "predicted": "healthy",
+          "correct": false
+        },
+        "KI18": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        }
+      },
+      "bearing_window_accuracy": {
+        "K001": 0.76671875,
+        "K005": 0.04328125,
+        "KA04": 0.8687294889826536,
+        "KI04": 0.91609375,
+        "K002": 0.0017192872772741482,
+        "KA15": 0.13099890573706424,
+        "KI14": 0.47828125,
+        "KI21": 0.32603938730853393,
+        "K003": 0.6846875,
+        "KA16": 0.9332708235661822,
+        "KI16": 0.8660728238787311,
+        "K004": 0.23234375,
+        "KA22": 0.364659890539484,
+        "KI18": 0.9407534781929029
+      },
+      "worst_bearing_accuracy": 0.0017192872772741482
+    },
+    {
+      "experiment": "B2",
+      "include_artificial": true,
+      "feature_set": "full_27",
+      "feature_columns": [
+        "vibration.rms",
+        "vibration.absolute_peak",
+        "vibration.kurtosis",
+        "vibration.dominant_frequency_hz",
+        "vibration.band_power_ratio_500_2000",
+        "vibration.spectral_entropy",
+        "phase_current_1.rms_a",
+        "phase_current_1.absolute_peak_a",
+        "phase_current_2.rms_a",
+        "phase_current_2.absolute_peak_a",
+        "current_relationship.current_imbalance_ratio",
+        "operating_context.shaft_speed_rpm.mean",
+        "operating_context.shaft_speed_rpm.last",
+        "operating_context.shaft_speed_rpm.minimum",
+        "operating_context.shaft_speed_rpm.maximum",
+        "operating_context.shaft_speed_rpm.standard_deviation",
+        "operating_context.load_torque_nm.mean",
+        "operating_context.load_torque_nm.last",
+        "operating_context.load_torque_nm.minimum",
+        "operating_context.load_torque_nm.maximum",
+        "operating_context.load_torque_nm.standard_deviation",
+        "operating_context.bearing_radial_load_n.mean",
+        "operating_context.bearing_radial_load_n.last",
+        "operating_context.bearing_radial_load_n.minimum",
+        "operating_context.bearing_radial_load_n.maximum",
+        "operating_context.bearing_radial_load_n.standard_deviation",
+        "operating_context.bearing_module_temperature_c"
+      ],
+      "feature_count": 27,
+      "model_bytes": 99708707,
+      "folds": [
+        {
+          "fold": 1,
+          "train_bearing_ids": [
+            "K002",
+            "K003",
+            "K004",
+            "KA01",
+            "KA03",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA16",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI16",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K001",
+            "K005",
+            "KA04",
+            "KI04"
+          ],
+          "training_rows": 138996,
+          "validation_rows": 25599,
+          "fit_seconds": 68.48553730011918,
+          "inference_milliseconds_per_window": 0.013733098951078025,
+          "model_bytes": 76387374,
+          "window_macro_f1": 0.389566909562953,
+          "class_recall": {
+            "healthy": 0.331953125,
+            "outer_ring_damage": 0.7394905453977184,
+            "inner_ring_damage": 0.22453125
+          },
+          "class_precision": {
+            "healthy": 0.9799354243542435,
+            "outer_ring_damage": 0.3327707454289733,
+            "inner_ring_damage": 0.20403237256850773
+          },
+          "confusion_matrix": [
+            [
+              4249,
+              4528,
+              4023
+            ],
+            [
+              84,
+              4732,
+              1583
+            ],
+            [
+              3,
+              4960,
+              1437
+            ]
+          ],
+          "bearing_majority_accuracy": 0.5,
+          "bearing_predictions": {
+            "K001": {
+              "true": "healthy",
+              "predicted": "healthy",
+              "correct": true
+            },
+            "K005": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA04": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI04": {
+              "true": "inner_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            }
+          },
+          "bearing_window_accuracy": {
+            "K001": 0.64734375,
+            "K005": 0.0165625,
+            "KA04": 0.7394905453977184,
+            "KI04": 0.22453125
+          },
+          "worst_bearing_accuracy": 0.0165625,
+          "multiclass_log_loss": 1.3861037736258162,
+          "multiclass_brier_score": 0.76631851620499,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 2,
+          "train_bearing_ids": [
+            "K001",
+            "K003",
+            "K004",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA16",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI16",
+            "KI18"
+          ],
+          "validation_bearing_ids": [
+            "K002",
+            "KA15",
+            "KI14",
+            "KI21"
+          ],
+          "training_rows": 138996,
+          "validation_rows": 25593,
+          "fit_seconds": 67.09923999989405,
+          "inference_milliseconds_per_window": 0.01469540108582311,
+          "model_bytes": 90497423,
+          "window_macro_f1": 0.12510639247064945,
+          "class_recall": {
+            "healthy": 0.0029696780243826195,
+            "outer_ring_damage": 0.8730654994528685,
+            "inner_ring_damage": 0.0033598999843725583
+          },
+          "class_precision": {
+            "healthy": 0.08558558558558559,
+            "outer_ring_damage": 0.22941998028261584,
+            "inner_ring_damage": 0.04186952288218111
+          },
+          "confusion_matrix": [
+            [
+              19,
+              6207,
+              172
+            ],
+            [
+              0,
+              5585,
+              812
+            ],
+            [
+              203,
+              12552,
+              43
+            ]
+          ],
+          "bearing_majority_accuracy": 0.25,
+          "bearing_predictions": {
+            "K002": {
+              "true": "healthy",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KA15": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI14": {
+              "true": "inner_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            },
+            "KI21": {
+              "true": "inner_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": false
+            }
+          },
+          "bearing_window_accuracy": {
+            "K002": 0.0029696780243826195,
+            "KA15": 0.8730654994528685,
+            "KI14": 0.00015625,
+            "KI21": 0.006564551422319475
+          },
+          "worst_bearing_accuracy": 0.00015625,
+          "multiclass_log_loss": 1.728966225491371,
+          "multiclass_brier_score": 1.0161839674022044,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 3,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K004",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA22",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI18",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K003",
+            "KA16",
+            "KI16"
+          ],
+          "training_rows": 145314,
+          "validation_rows": 19198,
+          "fit_seconds": 73.30970179988071,
+          "inference_milliseconds_per_window": 0.0166143296156065,
+          "model_bytes": 91052206,
+          "window_macro_f1": 0.4894217328956727,
+          "class_recall": {
+            "healthy": 0.045,
+            "outer_ring_damage": 0.6922956711986248,
+            "inner_ring_damage": 0.9996874511642444
+          },
+          "class_precision": {
+            "healthy": 1.0,
+            "outer_ring_damage": 0.7640565712314591,
+            "inner_ring_damage": 0.48787370347773035
+          },
+          "confusion_matrix": [
+            [
+              288,
+              1366,
+              4746
+            ],
+            [
+              0,
+              4430,
+              1969
+            ],
+            [
+              0,
+              2,
+              6397
+            ]
+          ],
+          "bearing_majority_accuracy": 0.6666666666666666,
+          "bearing_predictions": {
+            "K003": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA16": {
+              "true": "outer_ring_damage",
+              "predicted": "outer_ring_damage",
+              "correct": true
+            },
+            "KI16": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K003": 0.045,
+            "KA16": 0.6922956711986248,
+            "KI16": 0.9996874511642444
+          },
+          "worst_bearing_accuracy": 0.045,
+          "multiclass_log_loss": 1.029802172395412,
+          "multiclass_brier_score": 0.5746452517144478,
+          "probability_note": "随机森林原始概率，未进行校准"
+        },
+        {
+          "fold": 4,
+          "train_bearing_ids": [
+            "K001",
+            "K002",
+            "K003",
+            "K005",
+            "KA01",
+            "KA03",
+            "KA04",
+            "KA05",
+            "KA06",
+            "KA07",
+            "KA08",
+            "KA09",
+            "KA15",
+            "KA16",
+            "KI01",
+            "KI03",
+            "KI04",
+            "KI05",
+            "KI07",
+            "KI08",
+            "KI14",
+            "KI16",
+            "KI21"
+          ],
+          "validation_bearing_ids": [
+            "K004",
+            "KA22",
+            "KI18"
+          ],
+          "training_rows": 145314,
+          "validation_rows": 19192,
+          "fit_seconds": 73.50857520010322,
+          "inference_milliseconds_per_window": 0.014568700507731985,
+          "model_bytes": 99708707,
+          "window_macro_f1": 0.2623668442418266,
+          "class_recall": {
+            "healthy": 0.06546875,
+            "outer_ring_damage": 0.06270523846755277,
+            "inner_ring_damage": 1.0
+          },
+          "class_precision": {
+            "healthy": 0.7890772128060264,
+            "outer_ring_damage": 0.13160485723662618,
+            "inner_ring_damage": 0.409696426284104
+          },
+          "confusion_matrix": [
+            [
+              419,
+              2646,
+              3335
+            ],
+            [
+              112,
+              401,
+              5882
+            ],
+            [
+              0,
+              0,
+              6397
+            ]
+          ],
+          "bearing_majority_accuracy": 0.3333333333333333,
+          "bearing_predictions": {
+            "K004": {
+              "true": "healthy",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KA22": {
+              "true": "outer_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": false
+            },
+            "KI18": {
+              "true": "inner_ring_damage",
+              "predicted": "inner_ring_damage",
+              "correct": true
+            }
+          },
+          "bearing_window_accuracy": {
+            "K004": 0.06546875,
+            "KA22": 0.06270523846755277,
+            "KI18": 1.0
+          },
+          "worst_bearing_accuracy": 0.06270523846755277,
+          "multiclass_log_loss": 1.1029727507262768,
+          "multiclass_brier_score": 0.651906186312206,
+          "probability_note": "随机森林原始概率，未进行校准"
+        }
+      ],
+      "window_macro_f1": 0.3654141000542091,
+      "class_recall": {
+        "healthy": 0.15547846740421276,
+        "outer_ring_damage": 0.5919499804611176,
+        "inner_ring_damage": 0.4461461524035757
+      },
+      "class_precision": {
+        "healthy": 0.9252371210712294,
+        "outer_ring_damage": 0.31951739121263895,
+        "inner_ring_damage": 0.3879226002826394
+      },
+      "confusion_matrix": [
+        [
+          4975,
+          14747,
+          12276
+        ],
+        [
+          196,
+          15148,
+          10246
+        ],
+        [
+          206,
+          17514,
+          14274
+        ]
+      ],
+      "bearing_majority_accuracy": 0.42857142857142855,
+      "bearing_predictions": {
+        "K001": {
+          "true": "healthy",
+          "predicted": "healthy",
+          "correct": true
+        },
+        "K005": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA04": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI04": {
+          "true": "inner_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "K002": {
+          "true": "healthy",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KA15": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI14": {
+          "true": "inner_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "KI21": {
+          "true": "inner_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": false
+        },
+        "K003": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA16": {
+          "true": "outer_ring_damage",
+          "predicted": "outer_ring_damage",
+          "correct": true
+        },
+        "KI16": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        },
+        "K004": {
+          "true": "healthy",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KA22": {
+          "true": "outer_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": false
+        },
+        "KI18": {
+          "true": "inner_ring_damage",
+          "predicted": "inner_ring_damage",
+          "correct": true
+        }
+      },
+      "bearing_window_accuracy": {
+        "K001": 0.64734375,
+        "K005": 0.0165625,
+        "KA04": 0.7394905453977184,
+        "KI04": 0.22453125,
+        "K002": 0.0029696780243826195,
+        "KA15": 0.8730654994528685,
+        "KI14": 0.00015625,
+        "KI21": 0.006564551422319475,
+        "K003": 0.045,
+        "KA16": 0.6922956711986248,
+        "KI16": 0.9996874511642444,
+        "K004": 0.06546875,
+        "KA22": 0.06270523846755277,
+        "KI18": 1.0
+      },
+      "worst_bearing_accuracy": 0.00015625
+    }
+  ],
+  "winner": {
+    "experiment": "A2",
+    "include_artificial": false,
+    "feature_set": "full_27",
+    "feature_columns": [
+      "vibration.rms",
+      "vibration.absolute_peak",
+      "vibration.kurtosis",
+      "vibration.dominant_frequency_hz",
+      "vibration.band_power_ratio_500_2000",
+      "vibration.spectral_entropy",
+      "phase_current_1.rms_a",
+      "phase_current_1.absolute_peak_a",
+      "phase_current_2.rms_a",
+      "phase_current_2.absolute_peak_a",
+      "current_relationship.current_imbalance_ratio",
+      "operating_context.shaft_speed_rpm.mean",
+      "operating_context.shaft_speed_rpm.last",
+      "operating_context.shaft_speed_rpm.minimum",
+      "operating_context.shaft_speed_rpm.maximum",
+      "operating_context.shaft_speed_rpm.standard_deviation",
+      "operating_context.load_torque_nm.mean",
+      "operating_context.load_torque_nm.last",
+      "operating_context.load_torque_nm.minimum",
+      "operating_context.load_torque_nm.maximum",
+      "operating_context.load_torque_nm.standard_deviation",
+      "operating_context.bearing_radial_load_n.mean",
+      "operating_context.bearing_radial_load_n.last",
+      "operating_context.bearing_radial_load_n.minimum",
+      "operating_context.bearing_radial_load_n.maximum",
+      "operating_context.bearing_radial_load_n.standard_deviation",
+      "operating_context.bearing_module_temperature_c"
+    ],
+    "feature_count": 27,
+    "model_bytes": 20486039,
+    "folds": [
+      {
+        "fold": 1,
+        "train_bearing_ids": [
+          "K002",
+          "K003",
+          "K004",
+          "KA15",
+          "KA16",
+          "KA22",
+          "KI14",
+          "KI16",
+          "KI18",
+          "KI21"
+        ],
+        "validation_bearing_ids": [
+          "K001",
+          "K005",
+          "KA04",
+          "KI04"
+        ],
+        "training_rows": 63950,
+        "validation_rows": 25599,
+        "fit_seconds": 17.639007800025865,
+        "inference_milliseconds_per_window": 0.010930563698035347,
+        "model_bytes": 14924184,
+        "window_macro_f1": 0.6819051024471702,
+        "class_recall": {
+          "healthy": 0.62359375,
+          "outer_ring_damage": 0.853258321612752,
+          "inner_ring_damage": 0.60265625
+        },
+        "class_precision": {
+          "healthy": 0.8387096774193549,
+          "outer_ring_damage": 0.8441558441558441,
+          "inner_ring_damage": 0.40118577075098816
+        },
+        "confusion_matrix": [
+          [
+            7982,
+            0,
+            4818
+          ],
+          [
+            0,
+            5460,
+            939
+          ],
+          [
+            1535,
+            1008,
+            3857
+          ]
+        ],
+        "bearing_majority_accuracy": 0.75,
+        "bearing_predictions": {
+          "K001": {
+            "true": "healthy",
+            "predicted": "healthy",
+            "correct": true
+          },
+          "K005": {
+            "true": "healthy",
+            "predicted": "inner_ring_damage",
+            "correct": false
+          },
+          "KA04": {
+            "true": "outer_ring_damage",
+            "predicted": "outer_ring_damage",
+            "correct": true
+          },
+          "KI04": {
+            "true": "inner_ring_damage",
+            "predicted": "inner_ring_damage",
+            "correct": true
+          }
+        },
+        "bearing_window_accuracy": {
+          "K001": 0.99953125,
+          "K005": 0.24765625,
+          "KA04": 0.853258321612752,
+          "KI04": 0.60265625
+        },
+        "worst_bearing_accuracy": 0.24765625,
+        "multiclass_log_loss": 0.6980946327710879,
+        "multiclass_brier_score": 0.4291386091969795,
+        "probability_note": "随机森林原始概率，未进行校准"
+      },
+      {
+        "fold": 2,
+        "train_bearing_ids": [
+          "K001",
+          "K003",
+          "K004",
+          "K005",
+          "KA04",
+          "KA16",
+          "KA22",
+          "KI04",
+          "KI16",
+          "KI18"
+        ],
+        "validation_bearing_ids": [
+          "K002",
+          "KA15",
+          "KI14",
+          "KI21"
+        ],
+        "training_rows": 63950,
+        "validation_rows": 25593,
+        "fit_seconds": 17.45332430000417,
+        "inference_milliseconds_per_window": 0.011151092094505877,
+        "model_bytes": 13156433,
+        "window_macro_f1": 0.26674982344876413,
+        "class_recall": {
+          "healthy": 0.8104095029696781,
+          "outer_ring_damage": 0.29263717367516023,
+          "inner_ring_damage": 0.0071104860134396
+        },
+        "class_precision": {
+          "healthy": 0.23395902896850465,
+          "outer_ring_damage": 0.7691043549712407,
+          "inner_ring_damage": 0.09127382146439318
+        },
+        "confusion_matrix": [
+          [
+            5185,
+            328,
+            885
+          ],
+          [
+            4504,
+            1872,
+            21
+          ],
+          [
+            12473,
+            234,
+            91
+          ]
+        ],
+        "bearing_majority_accuracy": 0.25,
+        "bearing_predictions": {
+          "K002": {
+            "true": "healthy",
+            "predicted": "healthy",
+            "correct": true
+          },
+          "KA15": {
+            "true": "outer_ring_damage",
+            "predicted": "healthy",
+            "correct": false
+          },
+          "KI14": {
+            "true": "inner_ring_damage",
+            "predicted": "healthy",
+            "correct": false
+          },
+          "KI21": {
+            "true": "inner_ring_damage",
+            "predicted": "healthy",
+            "correct": false
+          }
+        },
+        "bearing_window_accuracy": {
+          "K002": 0.8104095029696781,
+          "KA15": 0.29263717367516023,
+          "KI14": 0.00015625,
+          "KI21": 0.014066895904970303
+        },
+        "worst_bearing_accuracy": 0.00015625,
+        "multiclass_log_loss": 1.4191638776851938,
+        "multiclass_brier_score": 0.8663789001556681,
+        "probability_note": "随机森林原始概率，未进行校准"
+      },
+      {
+        "fold": 3,
+        "train_bearing_ids": [
+          "K001",
+          "K002",
+          "K004",
+          "K005",
+          "KA04",
+          "KA15",
+          "KA22",
+          "KI04",
+          "KI14",
+          "KI18",
+          "KI21"
+        ],
+        "validation_bearing_ids": [
+          "K003",
+          "KA16",
+          "KI16"
+        ],
+        "training_rows": 70345,
+        "validation_rows": 19198,
+        "fit_seconds": 21.022619999945164,
+        "inference_milliseconds_per_window": 0.011314845296886766,
+        "model_bytes": 18363755,
+        "window_macro_f1": 0.8222334863651074,
+        "class_recall": {
+          "healthy": 0.724375,
+          "outer_ring_damage": 0.7499609313955306,
+          "inner_ring_damage": 0.9767151117362087
+        },
+        "class_precision": {
+          "healthy": 0.9688610240334379,
+          "outer_ring_damage": 1.0,
+          "inner_ring_damage": 0.6500936134803411
+        },
+        "confusion_matrix": [
+          [
+            4636,
+            0,
+            1764
+          ],
+          [
+            0,
+            4799,
+            1600
+          ],
+          [
+            149,
+            0,
+            6250
+          ]
+        ],
+        "bearing_majority_accuracy": 1.0,
+        "bearing_predictions": {
+          "K003": {
+            "true": "healthy",
+            "predicted": "healthy",
+            "correct": true
+          },
+          "KA16": {
+            "true": "outer_ring_damage",
+            "predicted": "outer_ring_damage",
+            "correct": true
+          },
+          "KI16": {
+            "true": "inner_ring_damage",
+            "predicted": "inner_ring_damage",
+            "correct": true
+          }
+        },
+        "bearing_window_accuracy": {
+          "K003": 0.724375,
+          "KA16": 0.7499609313955306,
+          "KI16": 0.9767151117362087
+        },
+        "worst_bearing_accuracy": 0.724375,
+        "multiclass_log_loss": 0.5691045650719999,
+        "multiclass_brier_score": 0.3216428653811941,
+        "probability_note": "随机森林原始概率，未进行校准"
+      },
+      {
+        "fold": 4,
+        "train_bearing_ids": [
+          "K001",
+          "K002",
+          "K003",
+          "K005",
+          "KA04",
+          "KA15",
+          "KA16",
+          "KI04",
+          "KI14",
+          "KI16",
+          "KI21"
+        ],
+        "validation_bearing_ids": [
+          "K004",
+          "KA22",
+          "KI18"
+        ],
+        "training_rows": 70367,
+        "validation_rows": 19192,
+        "fit_seconds": 21.65164509997703,
+        "inference_milliseconds_per_window": 0.011314057932643312,
+        "model_bytes": 20486039,
+        "window_macro_f1": 0.4561939633484515,
+        "class_recall": {
+          "healthy": 0.255,
+          "outer_ring_damage": 0.26442533229085224,
+          "inner_ring_damage": 1.0
+        },
+        "class_precision": {
+          "healthy": 0.35172413793103446,
+          "outer_ring_damage": 0.6260644205849686,
+          "inner_ring_damage": 0.5397856720951818
+        },
+        "confusion_matrix": [
+          [
+            1632,
+            1010,
+            3758
+          ],
+          [
+            3008,
+            1691,
+            1696
+          ],
+          [
+            0,
+            0,
+            6397
+          ]
+        ],
+        "bearing_majority_accuracy": 0.3333333333333333,
+        "bearing_predictions": {
+          "K004": {
+            "true": "healthy",
+            "predicted": "inner_ring_damage",
+            "correct": false
+          },
+          "KA22": {
+            "true": "outer_ring_damage",
+            "predicted": "healthy",
+            "correct": false
+          },
+          "KI18": {
+            "true": "inner_ring_damage",
+            "predicted": "inner_ring_damage",
+            "correct": true
+          }
+        },
+        "bearing_window_accuracy": {
+          "K004": 0.255,
+          "KA22": 0.26442533229085224,
+          "KI18": 1.0
+        },
+        "worst_bearing_accuracy": 0.255,
+        "multiclass_log_loss": 1.0084754596662662,
+        "multiclass_brier_score": 0.566135567023039,
+        "probability_note": "随机森林原始概率，未进行校准"
+      }
+    ],
+    "window_macro_f1": 0.569355275255826,
+    "class_recall": {
+      "healthy": 0.6073817113569598,
+      "outer_ring_damage": 0.5401328644001563,
+      "inner_ring_damage": 0.5186910045633556
+    },
+    "class_precision": {
+      "healthy": 0.472825029194239,
+      "outer_ring_damage": 0.8427021094988416,
+      "inner_ring_damage": 0.5173650081057488
+    },
+    "confusion_matrix": [
+      [
+        19435,
+        1338,
+        11225
+      ],
+      [
+        7512,
+        13822,
+        4256
+      ],
+      [
+        14157,
+        1242,
+        16595
+      ]
+    ],
+    "bearing_majority_accuracy": 0.5714285714285714,
+    "bearing_predictions": {
+      "K001": {
+        "true": "healthy",
+        "predicted": "healthy",
+        "correct": true
+      },
+      "K005": {
+        "true": "healthy",
+        "predicted": "inner_ring_damage",
+        "correct": false
+      },
+      "KA04": {
+        "true": "outer_ring_damage",
+        "predicted": "outer_ring_damage",
+        "correct": true
+      },
+      "KI04": {
+        "true": "inner_ring_damage",
+        "predicted": "inner_ring_damage",
+        "correct": true
+      },
+      "K002": {
+        "true": "healthy",
+        "predicted": "healthy",
+        "correct": true
+      },
+      "KA15": {
+        "true": "outer_ring_damage",
+        "predicted": "healthy",
+        "correct": false
+      },
+      "KI14": {
+        "true": "inner_ring_damage",
+        "predicted": "healthy",
+        "correct": false
+      },
+      "KI21": {
+        "true": "inner_ring_damage",
+        "predicted": "healthy",
+        "correct": false
+      },
+      "K003": {
+        "true": "healthy",
+        "predicted": "healthy",
+        "correct": true
+      },
+      "KA16": {
+        "true": "outer_ring_damage",
+        "predicted": "outer_ring_damage",
+        "correct": true
+      },
+      "KI16": {
+        "true": "inner_ring_damage",
+        "predicted": "inner_ring_damage",
+        "correct": true
+      },
+      "K004": {
+        "true": "healthy",
+        "predicted": "inner_ring_damage",
+        "correct": false
+      },
+      "KA22": {
+        "true": "outer_ring_damage",
+        "predicted": "healthy",
+        "correct": false
+      },
+      "KI18": {
+        "true": "inner_ring_damage",
+        "predicted": "inner_ring_damage",
+        "correct": true
+      }
+    },
+    "bearing_window_accuracy": {
+      "K001": 0.99953125,
+      "K005": 0.24765625,
+      "KA04": 0.853258321612752,
+      "KI04": 0.60265625,
+      "K002": 0.8104095029696781,
+      "KA15": 0.29263717367516023,
+      "KI14": 0.00015625,
+      "KI21": 0.014066895904970303,
+      "K003": 0.724375,
+      "KA16": 0.7499609313955306,
+      "KI16": 0.9767151117362087,
+      "K004": 0.255,
+      "KA22": 0.26442533229085224,
+      "KI18": 1.0
+    },
+    "worst_bearing_accuracy": 0.00015625
+  },
+  "cv_gate_passed": false,
+  "gates": {
+    "window_macro_f1_minimum": 0.9,
+    "each_class_recall_minimum": 0.85
+  },
+  "created_at_utc": "2026-08-11T14:42:03.876919+00:00",
+  "features_sha256": "33bc3c5496a62446f78a06422d3e315c76183a0b6b5f320b23c6119311a1990d",
+  "dataset_manifest_sha256": "458862d51a7d329805891592a4c9da14fea12f5107173c688ba0b4990622be5e",
+  "cv_folds_sha256": "5256fd299393f643a6ce086d27d4783ff1e6f384ec9adc8bd50665cf81ff8cf7",
+  "experiments_config_sha256": "3666eae544f7c7ad3f77800e8f4dd1af6dae9c79777c19e4e749ea4dadf69ddc"
+}

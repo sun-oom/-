@@ -1,0 +1,8 @@
+{
+  "schema_version": "bearing-rf-labels/1.0",
+  "labels": {
+    "healthy": 0,
+    "outer_ring_damage": 1,
+    "inner_ring_damage": 2
+  }
+}

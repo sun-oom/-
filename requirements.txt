@@ -1,0 +1,1 @@
+-r cloud_edge_project/model_training/bearing_random_forest/requirements-rf.txt
